@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Manager</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Expense Manager</h1>
+            <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+        </div>
+
+        <div class="summary-cards">
+            <div class="summary-card">
+                <h3>Total Expenses</h3>
+                <div class="amount" id="totalExpenses">₹0</div>
+            </div>
+            <div class="summary-card">
+                <h3>This Month</h3>
+                <div class="amount" id="monthlyExpenses">₹0</div>
+            </div>
+            <div class="summary-card">
+                <h3>Budget Remaining</h3>
+                <div class="amount" id="budgetRemaining">₹0</div>
+            </div>
+            <div class="summary-card">
+                <h3>Total Transactions</h3>
+                <div class="amount" id="totalTransactions">0</div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h2>Add Expense</h2>
+                <form id="expenseForm">
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" id="description" class="form-control" placeholder="Enter expense description" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input type="number" id="amount" class="form-control" placeholder="0.00" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" class="form-control" required>
+                            <option value="">Select Category</option>
+                            <option value="food">Food</option>
+                            <option value="travel">Travel</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="others">Others</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tags">Tags (optional)</label>
+                        <input type="text" id="tags" class="form-control" placeholder="#food #restaurant">
+                    </div>
+                    <button type="submit" class="btn">Add Expense</button>
+                    <button type="button" id="cancelBtn" class="btn btn-secondary" style="display: none;">Cancel</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Monthly Budget</h2>
+                <div class="form-group">
+                    <label for="monthlyBudget">Set Monthly Budget (₹)</label>
+                    <input type="number" id="monthlyBudget" class="form-control" placeholder="Enter monthly budget">
+                    <button type="button" id="setBudgetBtn" class="btn" style="margin-top: 10px;">Set Budget</button>
+                </div>
+                <div id="budgetProgress" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Expense Charts</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2>Expense List</h2>
+                <button id="exportBtn" class="btn">📊 Export CSV</button>
+            </div>
+            
+            <div class="filters">
+                <select id="filterCategory" class="form-control">
+                    <option value="">All Categories</option>
+                    <option value="food">Food</option>
+                    <option value="travel">Travel</option>
+                    <option value="utilities">Utilities</option>
+                    <option value="others">Others</option>
+                </select>
+                <input type="text" id="searchInput" class="form-control" placeholder="Search expenses...">
+                <input type="date" id="startDate" class="form-control">
+                <input type="date" id="endDate" class="form-control">
+                <select id="sortBy" class="form-control">
+                    <option value="date-desc">Date (Newest)</option>
+                    <option value="date-asc">Date (Oldest)</option>
+                    <option value="amount-desc">Amount (High to Low)</option>
+                    <option value="amount-asc">Amount (Low to High)</option>
+                </select>
+            </div>
+
+            <div id="expenseList"></div>
+        </div>
+    </div>
+
+    <!-- Modal for confirmations -->
+    <div id="modal" class="modal" role="dialog" aria-labelledby="modalTitle" aria-describedby="modalMessage">
+        <div class="modal-content">
+            <h3 id="modalTitle">Confirm Action</h3>
+            <p id="modalMessage">Are you sure?</p>
+            <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px;">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-danger" id="confirmBtn" onclick="confirmAction()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
